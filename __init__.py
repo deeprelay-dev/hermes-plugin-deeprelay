@@ -40,8 +40,9 @@ _TO_XHIGH = ("none", "minimal", "low", "medium", "high", "xhigh")
 # Models offered in the picker: id -> (context window in tokens, accepts image input, effort levels).
 # From deeprelay's authenticated GET /v1/models (context_length, the `vision` parameter and
 # reasoning_efforts) on 2026-11-25, corrected by a live probe the same day: Kimi K3 answers 400 to
-# minimal, medium and xhigh although the catalog lists them. Order sets the picker order and the fallback default: deeprelay's
-# coding-agent ranking first, then alphabetical.
+# minimal, medium and xhigh although the catalog lists them. GLM 5.4 added 2026-12-01 from the same
+# catalog and a live probe that day (it accepts low, high and max, as Z.AI documents). Order sets the
+# picker order and the fallback default: deeprelay's coding-agent ranking first, then alphabetical.
 MODELS: dict[str, tuple[int, bool, tuple[str, ...]]] = {
     "deeprelay/deepseek-v4.1-flash": (1_048_576, True, _ALL),
     "deeprelay/deepseek-v4-pro": (1_048_576, False, _ALL),
@@ -49,6 +50,7 @@ MODELS: dict[str, tuple[int, bool, tuple[str, ...]]] = {
     "deeprelay/kimi-k3.1-pro": (1_048_576, True, ("none", "low", "medium", "high")),
     "deeprelay/glm-5.2": (1_048_576, False, _TO_XHIGH),
     "deeprelay/glm-5.3-flash": (1_048_576, True, _TO_XHIGH),
+    "deeprelay/glm-5.4": (1_048_576, True, ("low", "high", "max")),
     "deeprelay/gpt-oss-120b": (131_072, False, _TO_XHIGH),
     "deeprelay/kimi-k3": (1_048_576, True, ("none", "low", "high", "max")),
     "deeprelay/minimax-m3.1-flash": (1_048_576, True, _TO_XHIGH),

@@ -21,7 +21,7 @@ Or per run: `hermes chat --provider deeprelay --model deeprelay/kimi-k3.1-pro`.
 - **Capabilities.** Context window, tool support, reasoning and image input are declared per model.
 - **Reasoning.** Hermes' effort setting is sent as the top-level `reasoning_effort`, clamped to the
   levels each model accepts (nearest weaker level). Turning reasoning off sends `none`, or the
-  lowest level on models that always think (GLM 5.3, Qwen3.5 9B).
+  lowest level on models that always think (GLM 5.3, GLM 5.4, Qwen3.5 9B).
 - **Cost.** Hermes records the amount deeprelay charged for each answer (`usage.cost`). Requests
   covered by a deeprelay plan show $0.
 
@@ -33,6 +33,7 @@ Or per run: `hermes chat --provider deeprelay --model deeprelay/kimi-k3.1-pro`.
 | `deeprelay/kimi-k3.1-pro` | 1,048,576 | yes |
 | `deeprelay/glm-5.2` | 1,048,576 | no |
 | `deeprelay/glm-5.3-flash` | 1,048,576 | yes |
+| `deeprelay/glm-5.4` | 1,048,576 | yes |
 | `deeprelay/gpt-oss-120b` | 131,072 | no |
 | `deeprelay/kimi-k3` | 1,048,576 | yes |
 | `deeprelay/minimax-m3.1-flash` | 1,048,576 | yes |

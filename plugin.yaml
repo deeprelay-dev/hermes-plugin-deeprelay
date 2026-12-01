@@ -1,6 +1,6 @@
 name: deeprelay-provider
 kind: model-provider
-version: 1.0.0
+version: 1.0.1
 description: deeprelay - one OpenAI-compatible key for open-weight chat models (DeepSeek, Kimi, GLM, Qwen, MiniMax, Muse, gpt-oss)
 author: deeprelay
 requires_hermes: ">=0.22.0"
